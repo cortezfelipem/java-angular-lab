@@ -1,0 +1,39 @@
+<section class="grid">
+  <div class="toolbar">
+    <div>
+      <h2>Products</h2>
+      <p class="muted">Valor em estoque: {{ inventoryValue() | currency:'BRL' }}</p>
+    </div>
+    <button class="secondary" type="button" (click)="load()">Recarregar</button>
+  </div>
+
+  <form class="panel grid" [formGroup]="form" (ngSubmit)="submit()">
+    <input formControlName="name" placeholder="Nome do produto">
+    <input formControlName="price" type="number" min="0" placeholder="Preco">
+    <input formControlName="stock" type="number" min="0" placeholder="Estoque">
+    <button type="submit">Criar produto</button>
+  </form>
+
+  @switch (true) {
+    @case (loading()) {
+      <p class="muted">Carregando...</p>
+    }
+    @case (!!error()) {
+      <p class="error">{{ error() }}</p>
+    }
+    @default {
+      <div class="list">
+        @for (product of products(); track product.id) {
+          <article class="row">
+            <div>
+              <strong>{{ product.name }}</strong>
+              <p class="muted">{{ product.price | currency:'BRL' }} - estoque {{ product.stock }}</p>
+            </div>
+          </article>
+        } @empty {
+          <p class="muted">Nenhum produto ainda.</p>
+        }
+      </div>
+    }
+  }
+</section>

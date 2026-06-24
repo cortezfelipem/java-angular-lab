@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: interview-lab-config
+data:
+  SERVER_PORT: "8080"
+  MONGODB_URI: "mongodb://mongodb:27017/interview_lab"
+  KAFKA_BOOTSTRAP_SERVERS: "kafka:9092"

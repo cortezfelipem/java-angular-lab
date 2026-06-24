@@ -1,0 +1,39 @@
+<section class="grid">
+  <div class="toolbar">
+    <div>
+      <h2>Users</h2>
+      <p class="muted">{{ totalUsers() }} usuarios cadastrados</p>
+    </div>
+    <button class="secondary" type="button" (click)="load()">Recarregar</button>
+  </div>
+
+  <form class="panel grid" [formGroup]="form" (ngSubmit)="submit()">
+    <input formControlName="name" placeholder="Nome">
+    <input formControlName="email" placeholder="Email">
+    <select formControlName="role">
+      <option value="CUSTOMER">CUSTOMER</option>
+      <option value="ADMIN">ADMIN</option>
+    </select>
+    <button type="submit">Criar usuario</button>
+  </form>
+
+  @if (loading()) {
+    <p class="muted">Carregando...</p>
+  } @else if (error()) {
+    <p class="error">{{ error() }}</p>
+  } @else {
+    <div class="list">
+      @for (user of users(); track user.id) {
+        <article class="row">
+          <div>
+            <strong>{{ user.name }}</strong>
+            <p class="muted">{{ user.email }} - {{ user.role }}</p>
+          </div>
+          <button class="secondary" type="button" (click)="remove(user.id)">Remover</button>
+        </article>
+      } @empty {
+        <p class="muted">Nenhum usuario ainda.</p>
+      }
+    </div>
+  }
+</section>

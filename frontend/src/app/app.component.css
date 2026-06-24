@@ -1,0 +1,50 @@
+.topbar {
+  align-items: center;
+  background: #ffffff;
+  border-bottom: 1px solid #d8dee4;
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  padding: 1rem clamp(1rem, 4vw, 3rem);
+}
+
+h1 {
+  font-size: 1.35rem;
+  margin: 0;
+}
+
+p {
+  color: #59636e;
+  margin: 0.25rem 0 0;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+a {
+  border-radius: 6px;
+  color: #17202a;
+  padding: 0.55rem 0.75rem;
+  text-decoration: none;
+}
+
+a.active {
+  background: #1f6feb;
+  color: white;
+}
+
+main {
+  margin: 0 auto;
+  max-width: 1120px;
+  padding: 1.5rem clamp(1rem, 4vw, 3rem);
+}
+
+@media (max-width: 720px) {
+  .topbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

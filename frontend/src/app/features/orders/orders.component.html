@@ -1,0 +1,40 @@
+<section class="grid">
+  <div class="toolbar">
+    <div>
+      <h2>Orders</h2>
+      <p class="muted">Total vendido: {{ totalRevenue() | currency:'BRL' }}</p>
+    </div>
+    <button class="secondary" type="button" (click)="load()">Recarregar</button>
+  </div>
+
+  <form class="panel grid" [formGroup]="form" (ngSubmit)="submit()">
+    <input formControlName="userId" placeholder="ID do usuario">
+    <input formControlName="productId" placeholder="ID do produto">
+    <input formControlName="quantity" type="number" min="1" placeholder="Quantidade">
+    <select formControlName="paymentMethod">
+      <option value="PIX">PIX</option>
+      <option value="CREDIT_CARD">CREDIT_CARD</option>
+      <option value="BOLETO">BOLETO</option>
+    </select>
+    <button type="submit">Criar pedido</button>
+  </form>
+
+  @if (loading()) {
+    <p class="muted">Carregando...</p>
+  } @else if (error()) {
+    <p class="error">{{ error() }}</p>
+  } @else {
+    <div class="list">
+      @for (order of orders(); track order.id) {
+        <article class="row">
+          <div>
+            <strong>{{ order.total | currency:'BRL' }}</strong>
+            <p class="muted">{{ order.paymentMethod }} - {{ order.status }} - {{ order.createdAt | date:'short' }}</p>
+          </div>
+        </article>
+      } @empty {
+        <p class="muted">Nenhum pedido ainda.</p>
+      }
+    </div>
+  }
+</section>

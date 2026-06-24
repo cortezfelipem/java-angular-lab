@@ -1,0 +1,15 @@
+<header class="topbar">
+  <div>
+    <h1>{{ title() }}</h1>
+    <p>{{ subtitle() }}</p>
+  </div>
+  <nav aria-label="Navegacao principal">
+    <a routerLink="/users" routerLinkActive="active">Users</a>
+    <a routerLink="/products" routerLinkActive="active">Products</a>
+    <a routerLink="/orders" routerLinkActive="active">Orders</a>
+  </nav>
+</header>
+
+<main>
+  <router-outlet />
+</main>
